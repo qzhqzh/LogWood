@@ -7,7 +7,6 @@ import { SiteNav } from '@/components/site-nav'
 import { SiteFooter } from '@/components/site-footer'
 import { JsonLd } from '@/components/json-ld'
 import { CandidateOrganizer } from '@/components/candidate-organizer'
-import { EvaluationPanel } from '@/components/evaluation-panel'
 import { ReviewPanel } from '@/components/review-panel'
 import { authOptions } from '@/lib/auth'
 import { isAdminSession } from '@/lib/authz'
@@ -49,8 +48,6 @@ export default async function CandidateDetailPage({ params }: CandidateDetailPro
   )
   const isScrap = candidate.status === 'dropped'
   const promotionDestination = await resolvePromotionDestination(candidate)
-  const parentPath = isScrap ? '/scraps' : '/candidates'
-  const parentLabel = isScrap ? '废品站' : '找灵感'
   const previewImageUrl = candidatePreviewClientUrl(candidate.id, candidate.previewImageUrl)
   const imageUrl = previewImageUrl || candidate.logoUrl
 
@@ -59,7 +56,7 @@ export default async function CandidateDetailPage({ params }: CandidateDetailPro
       <JsonLd
         value={buildBreadcrumbList([
           { name: '首页', path: '/' },
-          { name: parentLabel, path: parentPath },
+          { name: '找灵感', path: '/candidates' },
           { name: candidate.title, path: `/candidates/${candidate.slug}` },
         ])}
       />
@@ -70,8 +67,8 @@ export default async function CandidateDetailPage({ params }: CandidateDetailPro
       />
 
       <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <Link href={parentPath} className="text-sm text-amber-300 hover:text-amber-200">
-          ← 回{parentLabel}
+        <Link href="/candidates" className="text-sm text-amber-300 hover:text-amber-200">
+          ← 回找灵感
         </Link>
 
         <header className="mt-6 mb-8">
@@ -146,7 +143,6 @@ export default async function CandidateDetailPage({ params }: CandidateDetailPro
           </p>
         </section>
 
-        <EvaluationPanel subjectType="candidate" subjectId={candidate.id} />
         <ReviewPanel
           subjectType="candidate"
           subjectId={candidate.id}

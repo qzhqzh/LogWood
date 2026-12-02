@@ -7,7 +7,7 @@ import { buildBreadcrumbList, buildMetadata } from '@/shared/seo'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Gallery',
-  description: '用同一场景观察绘画、版画、插画、数字媒介和摄影视觉语言，并复制风格配方进入 Prompt 工作台继续研究。',
+  description: '用同一场景观察绘画、版画、插画、数字媒介和摄影视觉语言。',
   path: '/gallery',
   image: '/gallery/styles/watercolor.webp',
 })
@@ -33,12 +33,7 @@ FINISH: Unreviewed and undocumented is unfinished; this build ends with the fini
         { name: '首页', path: '/' },
         { name: 'Gallery', path: '/gallery' },
       ])} />
-      <SiteNav
-        active="gallery"
-        actionLabel="Cover Forge"
-        actionShortLabel="CF"
-        actionHref="/gallery/cover-forge"
-      />
+      <SiteNav active="gallery" />
       <StyleGallery />
       <SiteFooter />
     </main>

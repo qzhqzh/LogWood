@@ -39,8 +39,6 @@ export async function POST(
     revalidatePath('/tools')
     revalidatePath('/skills')
     revalidatePath('/app')
-    revalidatePath('/scraps')
-    revalidatePath('/workbench')
     revalidatePath(`/candidates/${result.candidate.slug}`)
     revalidatePath('/')
 

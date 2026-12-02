@@ -99,6 +99,17 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      { source: '/app', destination: '/works#projects', permanent: true },
+      { source: '/blog', destination: '/articles', permanent: true },
+      { source: '/awesome/skills/hub', destination: '/awesome/skills', permanent: true },
+      { source: '/evaluations/:path*', destination: '/talk', permanent: true },
+      { source: '/scraps', destination: '/candidates', permanent: true },
+      { source: '/workbench', destination: '/gallery', permanent: true },
+      { source: '/gallery/cover-forge', destination: '/gallery', permanent: true },
+    ]
+  },
   async headers() {
     return [
       {

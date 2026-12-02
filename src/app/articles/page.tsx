@@ -1,136 +1,80 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
 import { getServerSession } from 'next-auth'
-import { formatDistanceToNow } from 'date-fns'
-import { zhCN } from 'date-fns/locale'
-import { ArrowRight, NotebookPen } from 'lucide-react'
-import { AiAttribution } from '@/components/ai-attribution'
-import { JsonLd } from '@/components/json-ld'
-import { SiteFooter } from '@/components/site-footer'
-import { SiteNav } from '@/components/site-nav'
 import { authOptions } from '@/lib/auth'
 import { isAdminSession } from '@/lib/authz'
+import { prisma } from '@/lib/prisma'
 import { encodeArticleSlug, listArticles } from '@/modules/article'
-import { buildBreadcrumbList, buildMetadata } from '@/shared/seo'
+import { Folio, IssueHeading, PrintDate } from '@/components/folio/shell'
+import s from '@/components/folio/folio.module.css'
 
-export const revalidate = 120
-
-export const metadata: Metadata = buildMetadata({
-  title: '笔记',
-  description: '提示词、实验、比较与重新选择留下的长期记录；公开内容保留创作来源和 AI 归属。',
-  path: '/articles',
-})
-
-interface ArticlesPageProps {
-  searchParams?: { column?: string }
+export const metadata: Metadata = {
+  title: { absolute: 'Blog — LogWood' },
+  description: '秦写 AI、设计与个人实践的文章和短札。',
+  alternates: { canonical: '/articles' },
 }
 
-export default async function ArticlesPage({ searchParams }: ArticlesPageProps) {
-  const [session, articleResult] = await Promise.all([
+const issueSlug = 'ai-coding中的-粗-与-细'
+const pageSize = 10
+
+function archiveLink(column: string, page = 1) {
+  const params = new URLSearchParams()
+  if (column !== 'all') params.set('column',column)
+  if (page > 1) params.set('page',String(page))
+  return '/articles' + (params.size ? '?' + params : '') + '#archive'
+}
+
+export default async function JournalIndex({ searchParams }: { searchParams: { column?: string; page?: string } }) {
+  const selected = typeof searchParams.column === 'string' && searchParams.column.trim() || 'all'
+  const page = Number(searchParams.page || 1)
+  if (!Number.isSafeInteger(page) || page < 1 || page > 100000) notFound()
+  const columnId = selected === 'all' ? undefined : selected === 'unassigned' ? null : selected
+  const [result, columns, loose, feature, session] = await Promise.all([
+    listArticles({page,pageSize,columnId}),
+    prisma.articleColumn.findMany({where:{articles:{some:{status:'published'}}},select:{id:true,name:true},orderBy:{createdAt:'asc'}}),
+    prisma.article.count({where:{status:'published',columnId:null}}),
+    page === 1 && selected === 'all' ? prisma.article.findFirst({
+      where:{slug:issueSlug,status:'published'}, select:{title:true,slug:true,excerpt:true,publishedAt:true,createdAt:true,column:{select:{name:true}}},
+    }) : null,
     getServerSession(authOptions),
-    listArticles({ page: 1, pageSize: 24 }),
   ])
-  const isAdmin = isAdminSession(session)
-  const selectedColumn = searchParams?.column?.trim() || 'all'
-  const groupedArticles = new Map<string, { label: string; items: typeof articleResult.articles }>()
-
-  for (const article of articleResult.articles) {
-    const key = article.column?.id || 'unassigned'
-    const label = article.column?.name || '未归入专栏'
-    const group = groupedArticles.get(key)
-    if (group) group.items.push(article)
-    else groupedArticles.set(key, { label, items: [article] })
-  }
-
-  const groups = Array.from(groupedArticles.entries()).map(([key, group]) => ({ key, ...group }))
-  const visibleGroups = selectedColumn === 'all' ? groups : groups.filter((group) => group.key === selectedColumn)
-  const visibleCount = visibleGroups.reduce((sum, group) => sum + group.items.length, 0)
-
-  return (
-    <main className="ascii-app">
-      <JsonLd value={buildBreadcrumbList([
-        { name: '首页', path: '/' },
-        { name: '笔记', path: '/articles' },
-      ])} />
-      <SiteNav
-        active="articles"
-        actionLabel={isAdmin ? '开始讨论' : undefined}
-        actionHref={isAdmin ? '/forge' : undefined}
-      />
-
-      <header className="ascii-page-header ascii-record-header">
-        <div>
-          <p className="ascii-kicker">[:: NOTES / HUMAN-VERIFIED RECORDS ::]</p>
-          <h1>笔记</h1>
-          <p>把提示词、实验、比较和失败写成长记录。AI 可以参与草稿，公开版本仍由人审核。</p>
-        </div>
-        <dl className="ascii-page-stats">
-          <div><dt>公开笔记</dt><dd>{articleResult.total}</dd></div>
-          <div><dt>当前显示</dt><dd>{visibleCount}</dd></div>
-          <div><dt>专栏</dt><dd>{groups.length}</dd></div>
-        </dl>
-      </header>
-
-      {articleResult.articles.length > 0 ? (
-        <nav className="ascii-column-filter" aria-label="按专栏筛选笔记">
-          <Link href="/articles" className={selectedColumn === 'all' ? 'is-active' : ''}>全部 · {articleResult.total}</Link>
-          {groups.map((group) => (
-            <Link
-              key={group.key}
-              href={`/articles?column=${encodeURIComponent(group.key)}`}
-              className={selectedColumn === group.key ? 'is-active' : ''}
-            >
-              {group.label} · {group.items.length}
-            </Link>
-          ))}
-        </nav>
-      ) : null}
-
-      <div className="ascii-article-groups">
-        {visibleGroups.map((group, groupIndex) => (
-          <section key={group.key} className="ascii-article-group" aria-labelledby={`article-group-${groupIndex}`}>
-            <div className="ascii-panel__heading">
-              <h2 id={`article-group-${groupIndex}`}>[:: {group.label} ::]</h2>
-              <span>{group.items.length} 篇</span>
-            </div>
-            <div className="ascii-article-list">
-              {group.items.map((article, index) => (
-                <Link key={article.id} href={`/articles/${encodeArticleSlug(article.slug)}`}>
-                  <span className="ascii-article-index">{String(index + 1).padStart(2, '0')}</span>
-                  <span className="ascii-article-copy">
-                    <strong>{article.title}</strong>
-                    <small>{article.excerpt || '打开查看完整记录与创作来源。'}</small>
-                    <AiAttribution
-                      provider={article.aiProvider}
-                      model={article.aiModel}
-                      modelVersion={article.aiModelVersion}
-                      generatedAt={article.aiGeneratedAt}
-                    />
-                  </span>
-                  <span className="ascii-article-meta">
-                    <time dateTime={(article.publishedAt || article.createdAt).toISOString()}>
-                      {formatDistanceToNow(new Date(article.publishedAt || article.createdAt), { addSuffix: true, locale: zhCN })}
-                    </time>
-                    <small>{article.viewCount} 次阅读</small>
-                  </span>
-                  <ArrowRight className="h-4 w-4" aria-hidden />
-                </Link>
-              ))}
-            </div>
-          </section>
-        ))}
-
-        {articleResult.articles.length === 0 || visibleGroups.length === 0 ? (
-          <div className="ascii-panel ascii-empty-state">
-            <NotebookPen className="h-8 w-8" aria-hidden />
-            <h2>{articleResult.articles.length === 0 ? '还没有公开笔记' : '当前专栏没有公开笔记'}</h2>
-            <p>草稿和未通过审核的版本不会出现在这里。</p>
-            {visibleGroups.length === 0 && articleResult.articles.length > 0 ? <Link href="/articles" className="ascii-button">查看全部</Link> : null}
-          </div>
-        ) : null}
+  if (columnId && !columns.some(c=>c.id === columnId)) notFound()
+  const pages = Math.ceil(result.total/pageSize)
+  if (page > Math.max(1,pages)) notFound()
+  const filters = [{id:'all',name:'全部'},...columns,...(loose ? [{id:'unassigned',name:'其他文章'}] : [])]
+  return <Folio current="Blog">
+    <IssueHeading title="Blog"><Link href="/about" className={s.byline} aria-label="关于作者秦">秦</Link></IssueHeading>
+    {feature && <section className={s.feature} aria-labelledby="cover-title">
+      <Link tabIndex={-1} aria-hidden="true" href={'/articles/'+encodeArticleSlug(feature.slug)} className={s.plate}>
+        <Image src="/folio/end-grain.webp" alt="" width={1300} height={866} decoding="sync" priority unoptimized />
+      </Link>
+      <div className={s.coverText}>
+        <div className={s.meta}>{feature.column?.name || '文章'} <span className={s.dot}>·</span> <PrintDate date={feature.publishedAt || feature.createdAt} /></div>
+        <h2 id="cover-title"><Link href={'/articles/'+encodeArticleSlug(feature.slug)}>{feature.title.endsWith('粗 与 细') ? <>{feature.title.slice(0,-5)}<span className={s.coverPhrase}>{feature.title.slice(-5)}</span></> : feature.title}</Link></h2>
+        {feature.excerpt && <p className={s.coverDeck}>{feature.excerpt}</p>}
+        <Link className={s.read} href={'/articles/'+encodeArticleSlug(feature.slug)}>阅读全文 <span aria-hidden="true">↗</span></Link>
       </div>
-
-      <SiteFooter />
-    </main>
-  )
+    </section>}
+    <section className={s.archive} id="archive" aria-labelledby="archive-title">
+      <div className={s.archiveTop}><h2 className={s.sectionTitle} id="archive-title">文章</h2>
+        <nav aria-label="按专栏筛选" className={s.filters}>{filters.map(c =>
+          <Link key={c.id} href={archiveLink(c.id)} aria-current={selected === c.id ? 'page' : undefined}>{c.name}</Link>
+        )}</nav>
+      </div>
+      {result.articles.map(article=><Link key={article.id} className={s.articleRow} href={'/articles/'+encodeArticleSlug(article.slug)} prefetch={false}>
+        <PrintDate date={article.publishedAt || article.createdAt}/><h3>{article.title}</h3>
+        <span className={s.rowColumn}>{article.column?.name}</span><span className={s.rowArrow} aria-hidden="true">↗</span>
+      </Link>)}
+      {!result.total && <p className={s.deck}>这里还没有已发表的文章。</p>}
+      {pages > 1 && <nav aria-label="文章翻页" className={s.pager}>
+        <span>第 {page} / {pages} 页</span><div>
+          {page > 1 && <Link href={archiveLink(selected,page-1)}>← 上一页</Link>}
+          {page < pages && <Link href={archiveLink(selected,page+1)}>下一页 →</Link>}
+        </div>
+      </nav>}
+      {isAdminSession(session) && <div className={s.deskLinks}><Link href="/articles/desk">作者书桌 ↗</Link></div>}
+    </section>
+  </Folio>
 }

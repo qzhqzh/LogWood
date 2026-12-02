@@ -160,7 +160,6 @@ export async function POST(request: Request) {
     absolutePath = undefined
 
     revalidatePath('/candidates')
-    revalidatePath('/workbench')
     return NextResponse.json({
       candidate: {
         ...candidate,

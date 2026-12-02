@@ -135,8 +135,6 @@ export async function POST(request: Request) {
       revalidatePath(`/candidates/${record.slug}`)
     }
 
-    revalidatePath('/workbench')
-
     return NextResponse.json({ url: responseUrl, record })
   } catch (error) {
     if (rollbackPath) {

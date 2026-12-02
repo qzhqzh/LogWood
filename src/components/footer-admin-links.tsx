@@ -18,9 +18,6 @@ export function FooterAdminLinks() {
       <Link href="/skills/manage" className="text-muted hover-text-coding transition-colors">
         Skill 管理
       </Link>
-      <Link href="/evaluations/manage" className="text-muted hover:text-emerald-200 transition-colors">
-        正式评测
-      </Link>
       <Link href="/tags" className="text-muted hover-text-coding transition-colors">
         标签管理
       </Link>

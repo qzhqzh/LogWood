@@ -63,7 +63,7 @@ describe('AwesomeSkillBoard', () => {
     expect(html).toContain('SKILL INDEX')
     expect(html).toContain('COLLECT.')
     expect(html).toContain('READ SKILL')
-    expect(html).toContain('/workbench?prompt=published-prompt')
+    expect(html).toContain('/skills/published-prompt')
     expect(html).toContain('aria-controls="awesome-skill-details-prompt-optimizer"')
     expect(html).not.toMatch(/>\s*RUN\s*</)
   })

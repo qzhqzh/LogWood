@@ -101,25 +101,23 @@ components:
 
 **Creative North Star: “The Executable Character Field / 可运行字符场”**
 
-LogWood 的公开产品是一座可检查的提示词工作台：近黑字符场、荧光绿文本、硬边框和紧凑索引让内容像一份能直接运行的操作记录，而不是营销首页。首页首屏只完成一件事：以完整字符场建立 `PROMPT` 主题并给出 `ENTER`。进入工作台后再同时回答“有哪些提示词、它产生了什么、当前测试正文是什么”。视觉密度来自真实文本、效果和来源，不来自虚构仪表盘。
-
-效果预览是工作台主角。宽屏把真实效果或本次模型输出置于中央，Prompt 菜单在左、测试编辑器在右；移动端先给 Output，再通过模式栏进入菜单和编辑器。无效果时展示可执行正文和明确的文本回退，绝不生成伪结果。操作界面提供 Dark Terminal 与 Paper Terminal 两套同构皮肤；作者 About 仍保留更安静的暖纸阅读面。
+首页以近黑字符场、磷光绿文字和细框建立 `PROMPT` 主题。`ENTER` 进入画廊放映，作品保留原色。旧站浏览页可切换 Dark Terminal 与 Paper Terminal，作者 About 使用暖纸阅读面。
 
 **Key Characteristics:**
 
 - 单色字符场为主，琥珀色只提示证据、风险或待审状态。
 - 硬线、网格和字符标记表达结构；没有玻璃、渐变字、漂浮卡片或装饰阴影。
-- Prompt、真实 effect/当前输出和可编辑测试副本在工作台同屏；来源、AI 归属和人工验证保留在公开记录。
+- 公开提示词档案保留来源、AI 归属和人工验证。
 - 控件文字明确，状态不只依靠颜色，键盘焦点始终可见。
 
 ## Colors
 
-默认主题是近黑底上的柔和磷光绿；可选的 Paper Terminal 把同一语义映射为米白纸面、深墨绿正文和低饱和绿色操作。Home、Workbench 与 Gallery 都必须响应主题切换，选择保存在 `logwood-theme`；大面积区域只使用中性色，信号色保持稀缺，作品图片本身不随主题染色。
+默认主题是近黑底上的柔和磷光绿；可选的 Paper Terminal 把同一语义映射为米白纸面、深墨绿正文和低饱和绿色操作。Home 与 Gallery 都必须响应主题切换，选择保存在 `logwood-theme`；大面积区域只使用中性色，信号色保持稀缺，作品图片本身不随主题染色。
 
 ### Primary
 
 - **Signal Green** (`#baffb7`): 选中项、主操作、焦点和确认状态；在单屏内不做大面积铺色。
-- **Phase-one Mint** (`#baf9b6`): Dark Terminal 中 Home 标题、Workbench 选中行和主运行操作的高亮变体。
+- **Phase-one Mint** (`#baf9b6`): Dark Terminal 中 Home 标题和主操作的高亮变体。
 
 ### Secondary
 
@@ -128,7 +126,7 @@ LogWood 的公开产品是一座可检查的提示词工作台：近黑字符场
 ### Neutral
 
 - **Field Black** (`#020603`): 默认画布。
-- **Canvas Black / Workbench Panel** (`#000000` / `#010402`): Dark Terminal 的 Home、Workbench 与媒体舞台。
+- **Canvas Black / Workbench Panel** (`#000000` / `#010402`): Dark Terminal 的 Home 与媒体舞台。
 - **Panel Deep / Low** (`#061008` / `#030a05`): 以微弱层次区分索引、正文和证据区。
 - **Phosphor Strong / Body / Muted / Soft** (`#dcffdc` / `#a9dbaa` / `#8bb98e` / `#6f9673`): 标题、正文、辅助信息和最弱元数据。
 - **Paper / Paper Ink** (`#f3f0e7` / `#142218`): Paper Terminal 的画布与强文字；About 在此基础上保留作者衬线层。
@@ -159,7 +157,7 @@ LogWood 的公开产品是一座可检查的提示词工作台：近黑字符场
 
 ## Layout
 
-主容器最大宽度 `98rem`；全站导航例外，必须无左右 gutter 贴合视口。导航品牌为 `KongXin`，公开入口统一使用 `PROMPT / GALLERY / AWESOME / COMMUNITY / ABOUT`，移动端只将 `COMMUNITY` 缩短为 `COMM.`，链接行可横向滚动。首页 Enter 字符场占满首个 `100svh`，不露出后续分区。工作台宽屏为约 `15% / 64% / 21%` 三栏，中央效果/输出区获得最大宽度；左栏条目高 `44px`、缩略图 `32px`，以 `ALL / IMAGE / TEXT / MANAGED` 筛选输出类型。`78rem` 以下使用 `12rem / 1fr / 17rem`，分栏之间只有 1px 硬线；`62rem` 以下切换为 `OUTPUT / PROMPTS / EDIT` 单面板模式并默认 `OUTPUT`。`46rem` 以下缩短导航文案，但不隐藏一级入口。
+主容器最大宽度 `98rem`；全站导航例外，必须无左右 gutter 贴合视口。导航品牌为 `KongXin`，公开入口统一使用 `GALLERY / AWESOME / COMMUNITY / ABOUT`，移动端只将 `COMMUNITY` 缩短为 `COMM.`，链接行可横向滚动。首页 Enter 字符场占满首个 `100svh`，不露出后续分区。`46rem` 以下缩短导航文案，但不隐藏一级入口。
 
 提示库采用三列平铺，到窄屏退为单列。对比页承载 2–3 条 Prompt；宽度不足时只允许对比表内部横向滚动，页面本身不溢出。间距基于 4px，常用段落间距 8/16/24/32px。所有主要按钮、输入和 disclosure 至少 40px，提交与关键动作以 44px 为目标。
 
@@ -179,7 +177,7 @@ LogWood 的公开产品是一座可检查的提示词工作台：近黑字符场
 
 ### Navigation
 
-- 普通长页使用粘性暗色/纸面栏；Home 与 Workbench 把导航作为固定视口框架的一行。`KongXin` 品牌、五个英文入口 `PROMPT / GALLERY / AWESOME / COMMUNITY / ABOUT` 与 `PAPER / DARK` 主题操作始终可达。
+- 普通长页使用粘性暗色/纸面栏；Home 把导航作为固定视口框架的一行。`KongXin` 品牌、四个英文入口 `GALLERY / AWESOME / COMMUNITY / ABOUT` 与 `PAPER / DARK` 主题操作始终可达。
 - 当前项使用薄描边与高亮文字；左侧 Prompt 选中行才使用 Signal Green 反相块。hover 和 focus 同时改变边框与文字。
 - 移动端使用短标签和横向可滚动链接行，不折成不可发现的汉堡菜单。
 
@@ -217,15 +215,6 @@ LogWood 的公开产品是一座可检查的提示词工作台：近黑字符场
 - 只用于首页和 `/skills` 的 `PROMPT` 主标题，不能复制到卡片、状态或普通页面标题。
 - 两个色彩通道分别使用 info blue 与 Evidence Amber，通过 `clip-path`、1–6px 位移和短暂透明度完成一次性故障。
 - 每次总时长 960ms；首次后由客户端在 2.6–8.6 秒之间独立抽样下一次触发，并随机切换 split / burst / drop 错位强度，不使用固定循环。页面隐藏时清除计时器；`prefers-reduced-motion` 下移除全部辅助层和动画。
-
-### Prompt Workbench
-
-- 左栏使用 44px 行、32px 缩略图和 `ALL / IMAGE / TEXT / MANAGED` 输出筛选。访客只看公开 Skill；管理员还可在同一栏查看自己的私有 Candidate，并以 `DRAFT` 区分。选择已有记录只把正文复制到本地编辑状态，不修改数据库。
-- 中央先展示该 Prompt 已保存的真实效果；编辑后明确说明旧效果仍对应已发布正文。文本结果原样展示，CPA 生图结果以 `object-contain` 居中且不裁切。模型 run 结果只存在当前会话中，不自动持久化。
-- 右栏提供 12000 字符以内的编辑器、与 Prompt 输出能力匹配的服务器允许模型和显式 `[ RUN ]`（移动端 `RUN TEST`）。图像类默认选择 CPA，文本类默认选择 DeepSeek；只有管理员可调用，结果标记 `TEST ONLY · NOT SAVED`。文本与图片可运行；document、video 和 other 只显示 `MANAGED ONLY`，不提供模型或运行入口。
-- 管理员可从剪贴板或文件选取图片，先建立本地未保存预览；只有显式 `Save` 才写入。对已有 Skill，保存只局部更新 effect 字段；新 capture 的 Prompt 可以为空，但只能保存为私有 Candidate，并在补齐字段、通过验证前禁止晋升发布。
-- 私有 Candidate 媒体写入 `data/private-uploads/candidates`；浏览器只能由 owner/admin 经 `/api/candidates/:id/preview` 读取，响应必须带 `Cache-Control: private, no-store`。服务层拒绝私有记录引用 `/uploads/*` 或外链 preview，并在 visibility 变更时把 tags 纳入条件更新，避免并发竞态。
-- 移动端以三个 44px 模式按钮切换区域，默认显示 Output，页面不得横向溢出。
 
 ### Gallery / Living Contact Sheet
 

@@ -6,10 +6,8 @@ type NavSection =
   | 'home'
   | 'inspiration'
   | 'skills'
-  | 'scraps'
   | 'talk'
   | 'articles'
-  | 'evaluations'
   | 'about'
   | 'gallery'
   | 'awesome'
@@ -18,7 +16,7 @@ type NavSection =
   | 'coding'
   | 'app'
 
-type PublicSection = 'skills' | 'gallery' | 'awesome' | 'articles' | 'about'
+type PublicSection = 'gallery' | 'articles'
 
 interface SiteNavItem {
   href: string
@@ -37,30 +35,14 @@ interface SiteNavProps {
 }
 
 function normalizeActive(active: NavSection): PublicSection | 'home' {
-  if (
-    active === 'skills'
-    || active === 'gallery'
-    || active === 'awesome'
-    || active === 'articles'
-    || active === 'about'
-  ) {
-    return active
-  }
-  if (active === 'coding') {
-    return 'skills'
-  }
-  if (active === 'forge') return 'articles'
-  if (active === 'app') return 'gallery'
-  if (active === 'evaluations' || active === 'talk' || active === 'scraps') return 'articles'
+  if (active === 'gallery' || active === 'app') return 'gallery'
+  if (active === 'about' || active === 'articles' || active === 'forge' || active === 'talk') return 'articles'
   return 'home'
 }
 
 const PUBLIC_NAV: Array<{ href: string; label: string; shortLabel: string; section: PublicSection }> = [
-  { href: '/workbench', label: 'PROMPT', shortLabel: 'PROMPT', section: 'skills' },
-  { href: '/gallery', label: 'GALLERY', shortLabel: 'GALLERY', section: 'gallery' },
-  { href: '/awesome', label: 'AWESOME', shortLabel: 'AWESOME', section: 'awesome' },
-  { href: '/articles', label: 'COMMUNITY', shortLabel: 'COMM.', section: 'articles' },
-  { href: '/about', label: 'ABOUT', shortLabel: 'ABOUT', section: 'about' },
+  { href: '/works', label: 'WORKS', shortLabel: 'WORKS', section: 'gallery' },
+  { href: '/articles', label: 'BLOG', shortLabel: 'BLOG', section: 'articles' },
 ]
 
 export function SiteNav({
@@ -82,8 +64,8 @@ export function SiteNav({
   return (
     <nav className={`ascii-nav ${borderClassName ?? ''}`} aria-label="Primary navigation">
       <div className="ascii-nav__inner">
-        <Link href="/" className="ascii-nav__brand" aria-label="KongXin home">
-          <strong>KongXin</strong>
+        <Link href="/" className="ascii-nav__brand" aria-label="LogWood home">
+          <strong>LogWood</strong>
         </Link>
 
         <div className="ascii-nav__links">

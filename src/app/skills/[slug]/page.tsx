@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation'
 import { getServerSession } from 'next-auth'
 import { ArrowLeft, ArrowRight, GitCompareArrows } from 'lucide-react'
 import { AiAttribution } from '@/components/ai-attribution'
-import { EvaluationPanel } from '@/components/evaluation-panel'
 import { JsonLd } from '@/components/json-ld'
 import { LifecycleOriginHistory } from '@/components/lifecycle-origin-history'
 import { PromptEffectStage } from '@/components/prompt-effect-stage'
@@ -126,7 +125,6 @@ export default async function SkillDetailPage({ params }: SkillDetailPageProps) 
             </div>
             <dl className="ascii-evidence-list">
               <div><dt>状态</dt><dd>已通过人工发布门禁</dd></div>
-              <div><dt>正式验证</dt><dd>{skill._count.evaluations} 份已公开记录</dd></div>
               <div><dt>使用反馈</dt><dd>{skill._count.reviews} 条已公开记录</dd></div>
               <div><dt>最近更新</dt><dd><time dateTime={skill.updatedAt.toISOString()}>{dateFormatter.format(skill.updatedAt)}</time></dd></div>
               <div>
@@ -163,7 +161,6 @@ export default async function SkillDetailPage({ params }: SkillDetailPageProps) 
 
         <div className="ascii-records">
           <LifecycleOriginHistory subjectType="skill" subjectId={skill.id} />
-          <EvaluationPanel subjectType="skill" subjectId={skill.id} title="这条提示词的正式验证" />
           <ReviewPanel subjectType="skill" subjectId={skill.id} title="使用记录、问题与反馈" />
         </div>
       </article>
