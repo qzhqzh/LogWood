@@ -62,7 +62,7 @@ export default async function TalkPage({ searchParams }: TalkPageProps) {
         <p className="text-xs tracking-[0.28em] text-purple-300 uppercase mb-3">QUICK TAKES · REAL JOURNEY</p>
         <h1 className="text-4xl md:text-5xl font-bold font-['Orbitron'] gradient-text mb-4">吐槽室</h1>
         <p className="text-lg text-muted max-w-3xl leading-relaxed">
-          保存炼成途中真实的摩擦、失败、提问和阶段性判断。这里当前聚合全站自由评测；后续会进一步区分正式 Evaluation 与 Quick Take。
+          这里收录使用模型、软件和工具时留下的短评、提问和踩坑记录。
         </p>
         <p className="mt-4 text-sm text-soft max-w-3xl">
           可以有情绪，但要区分事实与判断；吐槽体验，不攻击个人；能说明版本、场景和证据的内容更有价值。

@@ -16,6 +16,7 @@ export function sanitizeArticleHtml(input: string): string {
     allowedTags: [
       'p', 'br', 'strong', 'em', 'u', 's', 'blockquote',
       'ul', 'ol', 'li', 'h2', 'h3', 'h4', 'h5', 'h6',
+      'table', 'thead', 'tbody', 'tr', 'th', 'td',
       'pre', 'code', 'a', 'hr', 'img', 'figure', 'figcaption', 'video',
     ],
     allowedAttributes: {

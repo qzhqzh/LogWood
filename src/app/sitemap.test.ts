@@ -7,7 +7,6 @@ vi.mock('@/lib/prisma', () => ({
     app: { findMany: vi.fn() },
     candidate: { findMany: vi.fn() },
     skill: { findMany: vi.fn() },
-    evaluation: { findMany: vi.fn() },
   },
 }))
 
@@ -20,7 +19,6 @@ const prismaMock = prisma as unknown as {
   app: { findMany: ReturnType<typeof vi.fn> }
   candidate: { findMany: ReturnType<typeof vi.fn> }
   skill: { findMany: ReturnType<typeof vi.fn> }
-  evaluation: { findMany: ReturnType<typeof vi.fn> }
 }
 
 const ORIGINAL_SITE_URL = process.env.SITE_URL
@@ -31,7 +29,6 @@ function mockEmptyCollections() {
   prismaMock.app.findMany.mockResolvedValue([])
   prismaMock.candidate.findMany.mockResolvedValue([])
   prismaMock.skill.findMany.mockResolvedValue([])
-  prismaMock.evaluation.findMany.mockResolvedValue([])
 }
 
 describe('app/sitemap', () => {
@@ -54,13 +51,10 @@ describe('app/sitemap', () => {
     expect(urls).toContain('https://logwood.test/about')
     expect(urls).toContain('https://logwood.test/candidates')
     expect(urls).toContain('https://logwood.test/skills')
-    expect(urls).toContain('https://logwood.test/workbench')
     expect(urls).toContain('https://logwood.test/gallery')
     expect(urls).toContain('https://logwood.test/awesome')
     expect(urls).toContain('https://logwood.test/awesome/skills')
     expect(urls).toContain('https://logwood.test/awesome/feeds')
-    expect(urls).toContain('https://logwood.test/scraps')
-    expect(urls).toContain('https://logwood.test/evaluations')
     expect(urls).toContain('https://logwood.test/talk')
     expect(urls).toContain('https://logwood.test/articles')
     expect(urls).toContain('https://logwood.test/forge')
@@ -68,7 +62,7 @@ describe('app/sitemap', () => {
     expect(urls).toContain('https://logwood.test/compare/prompts')
     expect(urls).toContain('https://logwood.test/app')
 
-    for (const blocked of ['/submit', '/emojis', '/tags', '/editor', '/coding']) {
+    for (const blocked of ['/submit', '/emojis', '/tags', '/editor', '/coding', '/workbench', '/gallery/cover-forge', '/scraps', '/evaluations', '/awesome/skills/hub']) {
       expect(urls.some((url) => url.endsWith(blocked))).toBe(false)
     }
   })
@@ -94,10 +88,6 @@ describe('app/sitemap', () => {
       select: { slug: true, updatedAt: true },
       where: { status: 'published' },
     })
-    expect(prismaMock.evaluation.findMany).toHaveBeenCalledWith({
-      select: { id: true, updatedAt: true },
-      where: { status: 'published' },
-    })
     expect(prismaMock.candidate.findMany).toHaveBeenCalledWith({
       select: { slug: true, updatedAt: true },
       where: {
@@ -107,10 +97,7 @@ describe('app/sitemap', () => {
     })
   })
 
-  it('includes published Evaluation, Skill, article, app and candidate details', async () => {
-    prismaMock.evaluation.findMany.mockResolvedValue([
-      { id: 'evaluation-1', updatedAt: new Date('2026-03-05T00:00:00Z') },
-    ])
+  it('includes published Skill, article, app and candidate details', async () => {
     prismaMock.skill.findMany.mockResolvedValue([
       { slug: 'review-skill', updatedAt: new Date('2026-03-03T00:00:00Z') },
     ])
@@ -127,7 +114,6 @@ describe('app/sitemap', () => {
     const result = await sitemap()
     const urls = result.map((entry) => entry.url)
 
-    expect(urls).toContain('https://logwood.test/evaluations/evaluation-1')
     expect(urls).toContain('https://logwood.test/skills/review-skill')
     expect(urls).toContain('https://logwood.test/articles/hello-world')
     expect(urls).toContain('https://logwood.test/app/taskbox')

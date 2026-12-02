@@ -73,7 +73,7 @@ export default function OpengraphImage() {
             display: 'flex',
           }}
         >
-          提示词 · 效果预览 · 同类对比 · 验证记录
+          提示词 · 效果预览 · 同类对比 · 使用记录
         </div>
       </div>
     ),

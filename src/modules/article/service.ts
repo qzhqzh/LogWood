@@ -17,6 +17,7 @@ export interface ArticleListQuery {
   pageSize?: number
   status?: ArticleStatus
   search?: string
+  columnId?: string | null
 }
 
 export interface ArticleSourceInput {
@@ -165,7 +166,7 @@ export async function listArticles(query: ArticleListQuery) {
     search,
   } = query
 
-  const where: Prisma.ArticleWhereInput = { status }
+  const where: Prisma.ArticleWhereInput = { status, columnId: query.columnId }
   if (search) {
     where.OR = [
       { title: { contains: search, mode: 'insensitive' } },
@@ -176,7 +177,7 @@ export async function listArticles(query: ArticleListQuery) {
   const [articles, total] = await Promise.all([
     prisma.article.findMany({
       where,
-      orderBy: [{ publishedAt: 'desc' }, { createdAt: 'desc' }],
+      orderBy: [{ publishedAt: 'desc' }, { createdAt: 'desc' }, { id: 'asc' }],
       skip: (page - 1) * pageSize,
       take: pageSize,
       select: {

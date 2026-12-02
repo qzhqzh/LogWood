@@ -1,10 +1,8 @@
-# 空心树洞（LogWood）
+# LogWood
 
-> **可验证的提示词仓库**
+首页是一段可以滚动、回看和快进的字符与木纹序章，结尾进入油画展厅。公开主导航包含 [Works](/works) 和 [Blog](/articles)。Works 在一页内展出精选网页和个人项目。Blog 收录文章、短札和作者介绍。管理员登录后可以从 Blog 进入作者书桌和预选兴趣池。
 
-空心树洞是一个 **可执行、可比较、可审计的增强版提示词仓库**：把 Prompt 正文、真实效果、来源、AI 归属、验证记录和长期笔记放在同一条链上。AI 负责协作整理草稿，人负责审核与公开。
-
-## 提示词生命线
+## 历史提示词档案
 
 项目围绕同一个灵感或资源建立生命周期和表达沉淀两条互相关联的轨道。
 
@@ -15,10 +13,8 @@ flowchart LR
   P --> G[来源 / 归属 / 真实效果]
   G --> H[人工发布门禁]
   H --> L[提示库]
-  L --> E[Evaluation 验证]
   L --> R[Review 反馈]
-  E --> N[Article 笔记]
-  R --> N
+  R --> N[Article 笔记]
 ```
 
 ### Prompt 进化线
@@ -37,7 +33,6 @@ flowchart LR
 ```text
 真实效果 / 自由反馈
   → 实验记录与失败样本
-  → Evaluation v2
   → 比较、复盘与长期笔记
 ```
 
@@ -47,31 +42,27 @@ flowchart LR
 
 ## 产品结构
 
-公开核心入口：
+现有内容路径如下。
+
 
 | 入口 | 路由 | 作用 |
 |---|---|---|
-| 提示库 | `/skills` | 只浏览已公开 Prompt Skill，查看正文、真实效果与证据 |
-| 提示词对比 | `/compare/prompts` | 选择 2–3 条，逐行比较效果、正文、来源、归属和验证 |
-| 验证记录 | `/evaluations` | 查看基于版本、环境、任务、证据、复现性和失败边界的 Evaluation v2 |
-| 笔记 | `/articles` | 沉淀实验、比较、项目复盘和长期判断 |
+| 作品 | `/works` | 体验网页，浏览个人项目 |
+| 历史提示库 | `/skills` | 只浏览已公开 Prompt Skill，查看正文、真实效果与证据 |
+| 历史提示词对比 | `/compare/prompts` | 选择 2–3 条，逐行比较效果、正文、来源、归属和验证 |
+| Blog | `/articles` | 沉淀实验、比较、项目复盘和长期判断 |
 | 关于 | `/about` | “秦”“造器，筑界，观心。”与人与 AI 共生创作原则 |
 
 作者工作台与历史兼容：
 
 - 收集箱：`/candidates`
 - 思想工作台：`/forge`
-- 归档：`/scraps`
 - 历史工具/视觉/对比：`/tools`、`/app`、`/compare`
 - 历史 Prompt：`/prompt/[slug]`
 
 思想工作台把每次讨论自动保存为私有 Candidate，可继续追问、只记录，或把完整讨论幂等地整理为同一篇 Article 的新版本。作者在预览区明确确认当前版本后才会公开；后续讨论更新正文时，文章会自动退回草稿。原有提示词草稿和确定性本地模板保留在同页的结构化整理工具中。
 
-## Review 与 Evaluation
-
-项目同时保留两种内容层：
-
-### Review：自由记录
+## 使用短评
 
 - 第一感受
 - 吐槽和踩坑
@@ -79,25 +70,13 @@ flowchart LR
 - 阶段性使用经验
 - 可匿名或登录参与
 
-### Evaluation v2：正式评测
-
-- 明确被测对象和版本
-- 记录模型、软件、操作系统和硬件环境
-- 保存测试任务、输入、执行过程和输出
-- 支持外部证据、复现级别和重复次数
-- 按 Skill、模型、软件/服务、普通资源使用不同评分协议
-- 记录成功点、限制、失败边界和总体结论
-- 草稿允许逐步补齐；发布态必须通过协议门禁
-
-历史 Review 不会被静默转换成正式 Evaluation。首期 Evaluation 写入仅管理员开放，公开用户可以浏览已发布报告。
+正式验证和淘汰归档的旧书签分别转向吐槽室和收集箱。已有评测数据可通过只读 API 查询，候选记录仍可标记为停止跟进。
 
 ## 当前实现
 
 - 灵感池：`/candidates` 和 `/candidates/manage`
 - 提示库：`/skills` 只展示已公开 Skill；Target.prompt 在折叠兼容区保留
 - 提示词对比：`/compare/prompts`
-- 废品站：`/scraps` 展示 `Candidate.dropped`
-- 正式评测：`/evaluations`、`/evaluations/[id]`、`/evaluations/manage`
 - 吐槽室：`/talk`
 - 历史资源：`/tools` 及 Editor / Coding / Model / Prompt 旧详情路由
 - 视觉收藏详情和管理：`/app/[slug]`、`/app/manage`
@@ -146,11 +125,9 @@ MCP 的鉴权、工具参数、AI 来源字段和 Agent 配置方式见 [`docs/M
 | [`docs/STYLE_GUIDE.md`](./docs/STYLE_GUIDE.md) | 视觉系统与组件样式规范 |
 | [`docs/modules/`](./docs/modules/) | 各业务模块契约与测试清单 |
 
-## Agent Skill Hub
+## 外部 Skill 目录
 
-`/awesome/skills` 同时展示本站托管的可下载 Agent Skill、只记录来源的外部 Skill 目录；`/skills` 则是另一套可执行 Prompt 档案。登录用户可在 `/awesome/skills/hub` 提交符合 Agent Skills 规范的文件夹，管理员审核后才会发布不可变版本和 ZIP 下载。命令行支持从本地单向同步新增或变化的 Skill，不会在站点或下载者设备上自动安装、解压或执行文件。
-
-操作步骤见 [`docs/SKILL_HUB_USAGE.md`](./docs/SKILL_HUB_USAGE.md)，模型边界、权限与部署前提见 [`docs/SKILL_CATALOG.md`](./docs/SKILL_CATALOG.md)。本功能新增 Prisma 表，合并代码不等于升级线上数据库或完成部署。
+`/awesome/skills` 收录供作者筛选的外部参考。Skill Hub 的托管、同步和下载服务已退役。[外部目录说明](./docs/SKILL_CATALOG.md)
 
 ## 技术栈
 

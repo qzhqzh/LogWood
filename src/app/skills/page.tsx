@@ -19,7 +19,7 @@ export const revalidate = 60
 
 export const metadata: Metadata = buildMetadata({
   title: 'Prompt',
-  description: '按用途浏览可执行提示词，查看真实效果、来源、归属和验证记录，并选择同类提示词并排比较。',
+  description: '按用途浏览可执行提示词，查看真实效果、来源和归属，并选择同类提示词并排比较。',
   path: '/skills',
 })
 
@@ -120,7 +120,7 @@ export default async function SkillsPage({ searchParams }: SkillsPageProps) {
             <div className="ascii-prompt-card__body">
               <div className="ascii-prompt-card__meta">
                 <span>{String(index + 1).padStart(2, '0')} / {skillCategoryLabel(prompt.category)}</span>
-                <span>{prompt._count.evaluations} 验证 · {prompt._count.reviews} 反馈</span>
+                <span>{prompt._count.reviews} 反馈</span>
               </div>
               <h2><Link href={`/skills/${prompt.slug}`}>{prompt.title}</Link></h2>
               <p>{prompt.summary || '打开查看完整提示词、效果和证据。'}</p>

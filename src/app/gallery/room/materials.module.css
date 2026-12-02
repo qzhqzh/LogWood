@@ -1,0 +1,53 @@
+.backdrop,.plate,.plate picture,.plate img,.light {position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.backdrop,.plate {overflow:hidden}
+.plate {--travel:0;background:#080e0c;isolation:isolate}
+.plate[data-hidden] {visibility:hidden}
+.plate picture {mask-image:radial-gradient(ellipse at 50% 49%,#000a 0%,#000d 35%,black 70%)}
+.plate img {object-fit:cover}
+.plate[data-material=wood] {background:transparent}
+.plate[data-material=wood] picture {
+  inset:-5px 0;width:100%;height:calc(100% + 10px);
+  mask-image:radial-gradient(ellipse at 49% 47%,#0006 0%,#000b 36%,black 68%);
+  opacity:var(--opening-light,.74);
+}
+.plate[data-material=wood] img {transform:translateY(calc(var(--travel)*-5px))}
+.plate[data-material=fire] picture {opacity:.90}
+.plate[data-material=fire] img {transform:scale(1.07) translateX(calc(var(--travel)*-2.6%))}
+.plate[data-material=earth] picture {opacity:.92}
+.plate[data-material=earth] img {transform:scale(1.12) rotate(calc(var(--travel)*4deg))}
+.plate[data-material=metal] picture {opacity:.88}
+.plate[data-material=metal] img {transform:scale(1.07) translateX(calc(var(--travel)*3.1%))}
+.plate[data-material=water] img {transform:scale(calc(1.05 + var(--travel)*.045)) translateY(calc(var(--travel)*-1%))}
+.light {mix-blend-mode:screen}
+.plate[data-material=fire] .light {
+  background:radial-gradient(ellipse at 13% 54%,#f082381a,transparent 28%),radial-gradient(ellipse at 88% 46%,#f4a26117,transparent 23%);
+  animation:ember 3.8s ease-in-out infinite alternate;
+}
+.plate[data-material=earth] .light {
+  background:conic-gradient(from calc(110deg + var(--travel)*30deg) at 50% 50%, transparent 0deg 196deg,#d3a5720d 225deg,transparent 240deg 360deg);
+}
+.plate[data-material=metal] .light {
+  background:linear-gradient(112deg,transparent 40%,#c0dfeb13 49%,transparent 56%);
+  transform:translateX(calc(var(--travel)*59%));
+}
+.plate[data-material=water] .light {
+  background:radial-gradient(ellipse at 50% 52%,#c7ac6812 0%,#47769a12 4%,transparent 18%);
+  animation:glimmer 5.6s ease-in-out infinite alternate;
+}
+.plate[data-hidden] .light {animation-play-state:paused}
+@keyframes ember {from{opacity:.22}to{opacity:.89}}
+@keyframes glimmer {from{opacity:.28;transform:scaleX(.88)}to{opacity:.87;transform:scaleX(1.08)}}
+@media(max-width:660px) {
+  .plate[data-material=wood] picture {mask-image:linear-gradient(to bottom,#000b 0%,black 23%,#0005 41%,#0003 54%,#000c 72%,black 88%,#000b)}
+  .plate[data-material=wood] img {object-position:29% center}
+  .plate:not([data-material=wood]) picture {mask-image:linear-gradient(to bottom,#000d,black 20%,#000b 40%,#000a 55%,black 77%,#000d)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .plate .light {animation:none}
+  .plate img {transform:none!important}
+}
+.plate[data-material=earth] picture {opacity:.72}
+.plate:not([data-material=wood])::after {
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,#05080865 0%,transparent 14%,transparent 84%,#04080863 100%);
+}

@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import { History } from 'lucide-react'
-import { EvaluationPanel } from '@/components/evaluation-panel'
 import { ReviewPanel } from '@/components/review-panel'
 import { findPromotionOrigin } from '@/modules/lifecycle'
 import type { PromotedSubjectType } from '@/modules/lifecycle'
@@ -30,15 +29,12 @@ export async function LifecycleOriginHistory({
               ”整理而来。入藏前的判断仍保存在原记录中。
             </p>
             <p className="mt-2 text-xs text-soft">
-              入藏前历史：{origin.reviewCount} 条吐槽或记录，{origin.evaluationCount} 份正式评测
+              入藏前历史：{origin.reviewCount} 条吐槽或记录
             </p>
           </div>
         </div>
       </section>
 
-      {origin.evaluationCount > 0 ? (
-        <EvaluationPanel subjectType="candidate" subjectId={origin.id} title="入藏前的正式评测" />
-      ) : null}
       {origin.reviewCount > 0 ? (
         <ReviewPanel
           subjectType="candidate"

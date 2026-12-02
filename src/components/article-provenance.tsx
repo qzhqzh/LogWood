@@ -45,7 +45,6 @@ function sourceHref(source: ArticleSourceView) {
   if (source.skill) return `/skills/${source.skill.slug}`
   if (source.target) return `/${source.target.type}/${source.target.slug}`
   if (source.app) return `/app/${source.app.slug}`
-  if (source.evaluation) return `/evaluations/${source.evaluation.id}`
   return source.sourceUrl
 }
 

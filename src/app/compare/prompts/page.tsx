@@ -16,7 +16,7 @@ export const revalidate = 60
 
 export const metadata: Metadata = buildMetadata({
   title: '提示词对比',
-  description: '并排比较 2–3 条公开提示词的真实效果、可执行正文、来源、AI 归属和验证记录。',
+  description: '并排比较 2–3 条公开提示词的真实效果、可执行正文、来源、AI 归属和使用反馈。',
   path: '/compare/prompts',
 })
 
@@ -128,10 +128,9 @@ export default async function PromptComparePage({ searchParams }: PromptCompareP
               </div>
 
               <div className="ascii-compare-row">
-                <div className="ascii-compare-label">验证记录</div>
+                <div className="ascii-compare-label">使用反馈</div>
                 {prompts.map((prompt) => (
                   <div key={prompt.id} className="ascii-compare-cell">
-                    {prompt._count.evaluations} 份正式验证<br />
                     {prompt._count.reviews} 条使用反馈
                   </div>
                 ))}

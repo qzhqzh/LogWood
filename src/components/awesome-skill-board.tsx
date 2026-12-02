@@ -480,7 +480,7 @@ export function AwesomeSkillBoard({
                                 </a>
                               ) : null}
                               {skill.dossier.promptSlug ? (
-                                <Link href={`/workbench?prompt=${encodeURIComponent(skill.dossier.promptSlug)}`}>
+                                <Link href={`/skills/${encodeURIComponent(skill.dossier.promptSlug)}`}>
                                   VIEW PROMPT →
                                 </Link>
                               ) : null}

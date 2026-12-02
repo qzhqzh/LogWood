@@ -39,7 +39,7 @@ export default async function CandidatesPage({ searchParams }: CandidatesPagePro
   const { status: statusRaw, q: searchRaw } = await searchParams
   const search = searchRaw?.trim() || ''
   if (statusRaw === 'bad' || statusRaw === 'dropped') {
-    permanentRedirect(search ? `/scraps?q=${encodeURIComponent(search)}` : '/scraps')
+    permanentRedirect(search ? `/candidates?q=${encodeURIComponent(search)}` : '/candidates')
   }
   const normalizedStatus = statusRaw === 'good'
     ? 'trying'
@@ -77,16 +77,8 @@ export default async function CandidatesPage({ searchParams }: CandidatesPagePro
           <QuickIdeaDialog isAuthenticated={Boolean(session?.user?.id)} />
         </div>
         <p className="text-lg text-muted max-w-3xl leading-relaxed">
-          先收住碎片，再用 Tags 和归类完成判断。值得继续的内容进入收藏室，当前不再继续的内容进入废品站。
+          先记下想试的项目或灵感。试过以后，可以把值得留下的内容收入收藏。
         </p>
-        <div className="mt-5 flex flex-wrap gap-3 text-sm text-soft">
-          <span className="px-3 py-1 rounded-full border border-amber-500/25 bg-amber-500/5">灵感</span>
-          <span>→</span>
-          <span className="px-3 py-1 rounded-full border border-amber-500/25 bg-amber-500/5">收藏室</span>
-          <span className="text-soft">/</span>
-          <Link href="/scraps" className="px-3 py-1 rounded-full border border-rose-500/25 bg-rose-500/5 text-rose-200 hover:border-rose-400/50">废品站</Link>
-        </div>
-
         <form className="relative mt-7 max-w-xl" action="/candidates">
           {filter.key !== 'inbox' && <input type="hidden" name="status" value={filter.key} />}
           <Search

@@ -30,7 +30,7 @@ const STATUS_OPTIONS: Array<{
   },
   {
     value: 'dropped',
-    label: '送入废品站',
+    label: '停止跟进',
     activeClass: 'border-rose-400/50 bg-rose-400/10 text-rose-200',
   },
 ]

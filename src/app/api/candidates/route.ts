@@ -96,8 +96,6 @@ export async function POST(request: NextRequest) {
     const validated = candidateBodySchema.parse(await request.json())
     const candidate = await createCandidate(validated, session.user.id)
     revalidatePath('/candidates')
-    revalidatePath('/scraps')
-    revalidatePath('/workbench')
     revalidatePath('/')
     return NextResponse.json({ candidate }, { status: 201 })
   } catch (error) {
@@ -133,9 +131,7 @@ export async function PATCH(request: NextRequest) {
       ? await updateCandidateDraftContent(draftContentSchema.parse(body))
       : await updateCandidate(updateSchema.parse(body))
     revalidatePath('/candidates')
-    revalidatePath('/scraps')
     revalidatePath('/skills')
-    revalidatePath('/workbench')
     revalidatePath(`/candidates/${candidate.slug}`)
     revalidatePath('/')
     return NextResponse.json({ candidate })
@@ -180,7 +176,6 @@ export async function DELETE(request: NextRequest) {
       (tx) => deleteCandidate(validated.id, tx),
     )
     revalidatePath('/candidates')
-    revalidatePath('/scraps')
     revalidatePath('/skills')
     revalidatePath('/')
     return NextResponse.json(result)

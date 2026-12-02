@@ -21,6 +21,7 @@ interface CandidateItem {
   logoUrl?: string | null
   previewImageUrl?: string | null
   tags: string[]
+  visibility: 'public' | 'private'
   status: CandidateStatus
   sortOrder: number
   reviewCount?: number
@@ -45,6 +46,7 @@ export default function ManageCandidatesPage() {
   const [sourceUrl, setSourceUrl] = useState('')
   const [logoUrl, setLogoUrl] = useState('')
   const [previewImageUrl, setPreviewImageUrl] = useState('')
+  const [visibility, setVisibility] = useState<'public' | 'private'>('private')
   const [tagsText, setTagsText] = useState('')
   const [status, setStatus] = useState<CandidateStatus>('watching')
   const [loading, setLoading] = useState(false)
@@ -56,6 +58,7 @@ export default function ManageCandidatesPage() {
 
   function resetForm() {
     setEditingId(null)
+    setVisibility('private')
     setTitle('')
     setSummary('')
     setWebsiteUrl('')
@@ -68,6 +71,7 @@ export default function ManageCandidatesPage() {
 
   function startEditing(item: CandidateItem) {
     setEditingId(item.id)
+    setVisibility(item.visibility)
     setTitle(item.title)
     setSummary(item.summary || '')
     setWebsiteUrl(item.websiteUrl || '')
@@ -119,6 +123,7 @@ export default function ManageCandidatesPage() {
           logoUrl: logoUrl.trim() || undefined,
           previewImageUrl: previewImageUrl.trim() || undefined,
           tags,
+          visibility,
           status,
         }),
       })
@@ -263,6 +268,11 @@ export default function ManageCandidatesPage() {
             <input value={previewImageUrl} onChange={(e) => setPreviewImageUrl(e.target.value)} className="cyber-input w-full rounded-lg px-3 py-2" placeholder="预览图 URL / 路径" />
           </div>
 
+          <label className="block text-sm">可见范围
+            <select className="cyber-input ml-3 rounded-lg px-3 py-2" value={visibility} onChange={e => setVisibility(e.target.value === 'public' ? 'public' : 'private')}>
+              <option value="private">仅作者与管理员</option><option value="public">公开</option>
+            </select>
+          </label>
           <input value={tagsText} onChange={(e) => setTagsText(e.target.value)} className="cyber-input w-full rounded-lg px-3 py-2" placeholder="标签（逗号分隔）" />
 
           <button type="submit" disabled={loading || !canSubmit} className="cyber-button px-5 py-2 rounded-lg disabled:opacity-60">

@@ -29,6 +29,9 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# machine-specific Compose entry point
+/docker-compose.override.yml
+
 # local env files
 .env*.local
 .env

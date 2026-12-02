@@ -1,7 +1,6 @@
 'use client'
 
 import Image from 'next/image'
-import Link from 'next/link'
 import { Check, ChevronLeft, ChevronRight, Copy, Expand, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
@@ -287,10 +286,9 @@ export function StyleGallery() {
             >
               {compareSlugs.includes(activeStyle.slug) ? 'REMOVE' : 'COMPARE'} {String(compareSlugs.length).padStart(2, '0')}/04
             </button>
-            <Link href="/workbench">PROMPT WORKBENCH</Link>
           </div>
           <p className="style-gallery__copy-status" role="status" aria-live="polite">
-            {copyState === 'failed' ? '浏览器未允许写入剪贴板，请重试。' : copyState === 'copied' ? '完整风格配方已复制；可在工作台继续修改。' : '预填充仅用于观察风格差异，不代表已完成稳定性验证。'}
+            {copyState === 'failed' ? '浏览器未允许写入剪贴板，请重试。' : copyState === 'copied' ? '完整风格配方已复制。' : '预填充仅用于观察风格差异，不代表已完成稳定性验证。'}
           </p>
 
           <dl className="style-gallery__provenance">

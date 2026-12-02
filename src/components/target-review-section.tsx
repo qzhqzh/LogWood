@@ -1,4 +1,3 @@
-import { EvaluationPanel } from '@/components/evaluation-panel'
 import { ReviewPanel } from '@/components/review-panel'
 import { LifecycleOriginHistory } from '@/components/lifecycle-origin-history'
 
@@ -11,7 +10,6 @@ export function TargetReviewSection({ targetId, canPublishReview }: TargetReview
   return (
     <>
       <LifecycleOriginHistory subjectType="target" subjectId={targetId} />
-      <EvaluationPanel subjectType="target" subjectId={targetId} />
       <ReviewPanel
         subjectType="target"
         subjectId={targetId}

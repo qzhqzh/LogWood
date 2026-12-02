@@ -4,15 +4,15 @@ import { describe, expect, it } from 'vitest'
 import { SiteNav } from './site-nav'
 
 describe('SiteNav', () => {
-  it('renders the KongXin brand and an English-only public navigation', () => {
-    const html = renderToStaticMarkup(createElement(SiteNav, { active: 'evaluations' }))
+  it('renders the LogWood brand and an English-only public navigation', () => {
+    const html = renderToStaticMarkup(createElement(SiteNav, { active: 'talk' }))
 
-    expect(html).toContain('KongXin')
-    expect(html).toContain('PROMPT')
-    expect(html).toContain('GALLERY')
-    expect(html).toContain('AWESOME')
-    expect(html).toContain('COMMUNITY')
-    expect(html).toContain('ABOUT')
+    expect(html).toContain('LogWood')
+    expect(html).not.toContain('/workbench')
+    expect(html).toContain('WORKS')
+    expect(html).not.toContain('AWESOME')
+    expect(html).toContain('BLOG')
+    expect(html).not.toContain('ABOUT')
     expect(html).toContain('PAPER')
     expect(html).toContain('aria-pressed="false"')
     expect(html).not.toContain('EVIDENCE')
