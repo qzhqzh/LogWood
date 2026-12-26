@@ -1,0 +1,50 @@
+.page { min-width: 0; width: 100%; max-width: 860px; margin-inline: auto; font: 16px/1.7 var(--ui) }
+.page h1 { font-size: clamp(31px, 3.4vw, 50px); line-height: 1.35 }
+.trial, .wording { padding: clamp(26px, 3vw, 42px) 0; min-width: 0; scroll-margin-top: 6px }
+.wording { padding-top: 4px; font-size: 14px }
+.trial { border-top: 1px solid var(--ink) }
+.trial h2 { display: flex; align-items: baseline; gap: 12px; font: 400 clamp(23px, 2.3vw, 35px)/1.4 var(--text); text-wrap: balance }
+.trial h2 span { font: italic .8em Georgia, serif; color: var(--red) }
+.trial > p { color: var(--soft); margin: 12px 0; max-width: 41em }
+.trial > a, .sample a { font-size: 14px; color: var(--red); text-decoration: underline; text-underline-offset: .25em }
+.wording textarea, .wording button, .controls button, .controls select {
+  color: var(--ink); background: #fffdf7; border: 1px solid var(--rule); border-radius: 4px;
+  padding: 7px 12px; min-height: 44px; font: 15px/1.5 var(--ui);
+}
+.wording textarea { display: block; width: 100%; margin: 8px 0; min-height: 100px; font-size: 16px; resize: vertical }
+.page :is(textarea, input, select):focus-visible { outline: 2px solid var(--red); outline-offset: 3px }
+.controls, .controls label { display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap; font-size: 15px }
+.controls { margin: 16px 0 }
+.controls label { gap: 10px }
+.controls input { accent-color: var(--red); min-height: 36px; width: min(38vw, 190px) }
+.controls output { min-width: 4.2em; font-variant-numeric: tabular-nums }
+.controls button:hover, .wording button:hover { background-color: #eee8dd }
+.controls button[aria-pressed=true] { background-color: var(--ink); color: var(--stock); border-color: var(--ink) }
+.sample { padding: clamp(15px, 2.3vw, 32px); background: #fffdf8; border: 1px solid #c5b9a6; overflow-wrap: anywhere }
+.sample p { white-space: pre-wrap; margin: 0 }
+.sample p, .sample span { text-wrap: wrap }
+.tip { font-size: 15px }
+.tip b { color: var(--ink); font-weight: 600 }
+.group { display: block; font-size: 1.15em; margin: 4px 0 24px }
+.group[data-tuned=true] { margin: 26px 0 4px }
+.wrap { font: 600 clamp(21px, 2.5vw, 29px)/1.35 var(--ui) }
+.wrap[data-tuned=true] { text-wrap: balance }
+.pair { display: grid; grid-template-columns: 108px minmax(0, 1fr); column-gap: 20px; align-items: baseline }
+.pair + .pair { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--rule) }
+.pair small { color: var(--soft) }
+.units { font-size: 18px; border-inline-end: 1px dashed var(--rule); padding-right: 4px }
+.units[data-tuned=true] span { white-space: nowrap }
+.scale > * { display: block; font-size: 16px; font-weight: 400 }
+.scale[data-tuned=true] strong { font-size: 24px; font-weight: 700; line-height: 1.35; margin-bottom: 6px }
+.scale[data-tuned=true] small { font-size: 14px; color: var(--soft); margin-top: 4px }
+.swap { display: block; font: 700 21px/1.3 Georgia,serif; max-width: 15em }
+.swap[data-tuned=true] { font-family: monospace }
+@media (max-width: 940px) {
+  .trial, .wording { scroll-margin-top: 60px }
+  .wording textarea { min-height: 138px }
+}
+@media (max-width: 600px) {
+  .pair { display: block }
+  .pair small { display: flex; gap: 8px; margin-bottom: 6px }
+  .controls label, .controls select { font-size: 16px }
+}

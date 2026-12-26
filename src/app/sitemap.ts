@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
 import { prisma } from '@/lib/prisma'
 import { CANDIDATE_PRIVATE_TAG } from '@/modules/candidate'
+import { motionUrl, notesUrl, typeUrl } from './articles/ui/routes'
 import { canonicalFor } from '@/shared/seo'
 
 // The sitemap reflects database content and must not require PostgreSQL while
@@ -23,6 +24,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: canonicalFor('/awesome/feeds'), lastModified: now, changeFrequency: 'weekly', priority: 0.65 },
     { url: canonicalFor('/talk'), lastModified: now, changeFrequency: 'daily', priority: 0.8 },
     { url: canonicalFor('/articles'), lastModified: now, changeFrequency: 'daily', priority: 0.8 },
+    { url: canonicalFor(notesUrl), lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: canonicalFor(motionUrl), lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: canonicalFor(typeUrl), lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: canonicalFor('/tools'), lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
     { url: canonicalFor('/app'), lastModified: now, changeFrequency: 'weekly', priority: 0.65 },
     { url: canonicalFor('/forge'), lastModified: now, changeFrequency: 'weekly', priority: 0.5 },

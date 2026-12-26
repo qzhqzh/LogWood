@@ -7,6 +7,7 @@ import { authOptions } from '@/lib/auth'
 import { isAdminSession } from '@/lib/authz'
 import { prisma } from '@/lib/prisma'
 import { encodeArticleSlug, listArticles } from '@/modules/article'
+import { LearningEntry } from './ui/entry'
 import { Folio, IssueHeading, PrintDate } from '@/components/folio/shell'
 import s from '@/components/folio/folio.module.css'
 
@@ -57,6 +58,7 @@ export default async function JournalIndex({ searchParams }: { searchParams: { c
         <Link className={s.read} href={'/articles/'+encodeArticleSlug(feature.slug)}>阅读全文 <span aria-hidden="true">↗</span></Link>
       </div>
     </section>}
+    <LearningEntry />
     <section className={s.archive} id="archive" aria-labelledby="archive-title">
       <div className={s.archiveTop}><h2 className={s.sectionTitle} id="archive-title">文章</h2>
         <nav aria-label="按专栏筛选" className={s.filters}>{filters.map(c =>
