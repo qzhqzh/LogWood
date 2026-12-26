@@ -263,10 +263,18 @@ export async function revealImage(container, image) {
     use: "两三行的卡片标题，尤其是最后只剩一两个字时。",
     skip: "长正文、自定义长标题要允许自然增行。不要写死只适合某个宽度的换行。",
     paired: "切换栏宽",
-    guide: "用于短标题。长文本可自然增行，避免把固定断句套在任意输入上。",
+    guide: "仅对固定短标题按词组包裹 span，标签之间不留空格。12em 是示例栏宽，可按版面调整。动态文案用纯文本，让它随宽度自然增行。",
     snippets: [
-      { lang: 'CSS', code: String.raw`/* 12 */
-.lw-heading {text-wrap:balance;overflow-wrap:anywhere}` },
+      { lang: 'HTML', code: String.raw`<h2 class="lw-heading"><span>沿着</span><span>林间</span><span>小径</span><span>寻找</span><span>雨后的</span><span>新绿</span></h2>` },
+      { lang: 'CSS', code: String.raw`.lw-heading {
+  max-inline-size: 12em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.lw-heading > span {
+  display: inline-block;
+  white-space: nowrap;
+}` },
     ],
   },
   {
